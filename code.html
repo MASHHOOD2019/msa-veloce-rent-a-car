@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>MSA VELOCE — Private Luxury Showroom | Pakistan's Premier Hypercar Experience</title>
+<meta content="MSA VELOCE offers Pakistan's most exclusive luxury and hypercar rental experience. McLaren, Ferrari, Bugatti, Rolls-Royce and more — delivered nationwide." name="description"/>
+<meta content="luxury car rental Pakistan, hypercar rental, McLaren rental, Rolls-Royce rental, MSA VELOCE" name="keywords"/>
+<meta content="MSA VELOCE — Mashhood Ali, Aryan, Shayan" name="author"/>
+<!-- Google Fonts (Instrument Serif + Barlow) -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Barlow:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CDN with small config (font aliases + default radius) -->
+<script>
+        window.tailwind = window.tailwind || {};
+        window.tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'heading': ["'Instrument Serif'", 'serif'],
+                        'body': ['Barlow', 'sans-serif']
+                    },
+                    borderRadius: {
+                        DEFAULT: '9999px'
+                    }
+                }
+            }
+        };
+    </script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- React / ReactDOM / Babel / Framer Motion (CDN-only as requested) -->
+<script crossorigin="anonymous" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" src="https://unpkg.com/react@18.3.1/umd/react.development.js"></script>
+<script crossorigin="anonymous" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"></script>
+<script crossorigin="anonymous" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"></script>
+<script src="https://unpkg.com/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<!-- Exact Liquid-glass utilities (per spec) -->
+<style>
+        :root { --glass-weak: rgba(255,255,255,0.01); --glass-strong: rgba(255,255,255,0.02); }
+        .liquid-glass {
+            background: rgba(255, 255, 255, 0);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: none;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-glass::before{
+            content: "";
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            padding: 1.4px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.45) 0%,
+                rgba(255,255,255,0.15) 20%,
+                rgba(255,255,255,0) 40%,
+                rgba(255,255,255,0) 60%,
+                rgba(255,255,255,0.15) 80%,
+                rgba(255,255,255,0.45) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .liquid-glass-strong {
+            backdrop-filter: blur(50px);
+            -webkit-backdrop-filter: blur(50px);
+            box-shadow: 4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15);
+        }
+        .liquid-glass-strong::before{
+            content: "";
+            position: absolute; inset: 0;
+            border-radius: inherit;
+            padding: 1.4px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.5) 0%,
+                rgba(255,255,255,0.2) 20%,
+                rgba(255,255,255,0) 40%,
+                rgba(255,255,255,0) 60%,
+                rgba(255,255,255,0.2) 80%,
+                rgba(255,255,255,0.5) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        /* Base page layout */
+        html,body,#root { height: 100%; }
+        body { background: #000; color: #fff; font-family: Barlow, sans-serif; overflow-x: hidden; }
+        .object-top { object-position: top; }
+        
+        /* Global video background container */
+        .fixed-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .fixed-bg video {
+            min-width: 100%; 
+            min-height: 100%;
+            width: auto; height: auto;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        .overlay-dark {
+            position: absolute; inset: 0;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.8) 100%);
+            z-index: 1;
+        }
+
+        /* Logo Particle Animations */
+        @keyframes sphere-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.8); }
+        }
+        @keyframes particle-breathe {
+            0%, 100% { transform: scale(0.5); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        .animate-sphere-pulse {
+            animation: sphere-pulse 4s ease-in-out infinite;
+        }
+        .animate-particle-ripple {
+            animation: particle-breathe 4s ease-in-out infinite;
+            filter: brightness(1.2) contrast(1.2);
+        }
+    </style>
+</head>
+<body class="antialiased bg-black">
+<div id="root"></div>
+<noscript>
+    This application requires JavaScript. Please enable JavaScript in your browser.
+</noscript>
+<script>
+    (function(){
+        const orig = console.error.bind(console);
+        console.error = function(...args){
+            try{
+                const m = args[0] && args[0].toString();
+                if(m && (m.includes('Framer Motion') || m.includes('Each child in a list') || m.includes('unique "key"'))){
+                    return;
+                }
+            }catch(e){}
+            orig(...args);
+        };
+    })();
+</script>
+<script type="text/babel">
+    const { useEffect, useRef, useState } = React;
+    const { motion, useAnimation } = window.Motion;
+    const HERO_VIDEO = 'assets/hero-bg.jpg';
+    const NEW_BRAND_MARK = 'assets/brand_mark.jpg';
+    // WhatsApp booking configuration (international format, no leading zero)
+    const WHATSAPP_NUMBER = '923218261055'; // +92 321 8261055
+    const WHATSAPP_TPL = 'Hello MSA VELOCE, I would like to reserve the {name} (Price: {price}). Details: Top Speed: {topSpeed}, Power: {power}. Please confirm availability and booking details. Thank you.';
+
+    // FadingVideo component (rAF-driven crossfade). Supports video or image sources.
+    function FadingVideo({ src, className = '', style = {} }){
+        const mediaRef = useRef(null);
+        const stateRef = useRef({ raf: null });
+        const FADE_MS = 500;
+
+        function cancelRaf(){ if(stateRef.current.raf){ cancelAnimationFrame(stateRef.current.raf); stateRef.current.raf = null; } }
+
+        function fadeTo(target, duration = FADE_MS){
+            const el = mediaRef.current;
+            if(!el) return;
+            cancelRaf();
+            const from = parseFloat(el.style.opacity || 0);
+            const delta = target - from;
+            const startTime = { t: null };
+            function step(ts){
+                if(startTime.t === null) startTime.t = ts;
+                const elapsed = ts - startTime.t;
+                const t = Math.min(1, elapsed / duration);
+                el.style.opacity = String(from + delta * t);
+                if(t < 1) stateRef.current.raf = requestAnimationFrame(step);
+                else stateRef.current.raf = null;
+            }
+            stateRef.current.raf = requestAnimationFrame(step);
+        }
+
+        useEffect(()=>{
+            const el = mediaRef.current;
+            if(!el) return;
+            el.style.opacity = 0;
+
+            if(el.tagName === 'VIDEO'){
+                el.preload = 'auto';
+                el.loop = true;
+                el.muted = true;
+                el.playsInline = true;
+
+                function onLoaded(){
+                    el.style.opacity = 0;
+                    el.play().catch(()=>{});
+                    fadeTo(1, FADE_MS);
+                }
+
+                el.addEventListener('loadeddata', onLoaded);
+                if(el.readyState >= 3) onLoaded();
+
+                return ()=>{
+                    cancelRaf();
+                    el.removeEventListener('loadeddata', onLoaded);
+                };
+            }else{
+                function onImgLoad(){
+                    fadeTo(1, FADE_MS);
+                }
+                el.addEventListener('load', onImgLoad);
+                if(el.complete) onImgLoad();
+                return ()=>{
+                    cancelRaf();
+                    el.removeEventListener('load', onImgLoad);
+                };
+            }
+        }, [src]);
+
+        const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+        if(isVideo){
+            return (
+                <video ref={mediaRef} className={className} style={{ ...style, opacity: 0 }} playsInline muted loop preload="auto">
+                    <source src={src} type="video/mp4" />
+                </video>
+            );
+        }
+
+        return (
+            <img ref={mediaRef} src={src} alt="" className={className} style={{ ...style, opacity: 0 }} />
+        );
+    }
+
+    // Global video background that persists across all sections
+    function PersistentBackground(){
+        return (
+            <div className="fixed-bg inset-0">
+                <FadingVideo src={HERO_VIDEO} className="w-full h-full object-cover" />
+                <div className="overlay-dark" />
+            </div>
+        );
+    }
+
+    // BlurText: word-by-word blur-in with IntersectionObserver
+    function BlurText({ text, className = '' }){
+        const rootRef = useRef(null);
+        const [visible, setVisible] = useState(false);
+        useEffect(()=>{
+            const obs = new IntersectionObserver((entries)=>{
+                entries.forEach(e=>{ if(e.isIntersecting){ setVisible(true); obs.disconnect(); } });
+            }, { threshold: 0.1 });
+            if(rootRef.current) obs.observe(rootRef.current);
+            return ()=> obs.disconnect();
+        }, []);
+
+        const words = String(text).split(' ');
+        return (
+            <span ref={rootRef} className={`flex flex-wrap justify-center ${className}`} style={{ rowGap: '0.1em' }}>
+                {words.map((w,i)=> (
+                    <motion.span
+                        key={i}
+                        initial={{ filter: 'blur(10px)', opacity: 0, y: 50 }}
+                        animate={ visible ? { filter: ['blur(10px)','blur(5px)','blur(0px)'], opacity: [0,0.5,1], y: [50,-5,0] } : {} }
+                        transition={{ duration: 0.7, times: [0,0.5,1], ease: 'easeOut', delay: i * 0.1 }}
+                        style={{ display: 'inline-block', marginRight: '0.28em' }}
+                    >{w}</motion.span>
+                ))}
+            </span>
+        );
+    }
+
+    function LogoWithParticles({ src }) {
+        const containerRef = useRef(null);
+        const canvasRef = useRef(null);
+        const particlesRef = useRef([]);
+        const rafRef = useRef(null);
+        const pointerRef = useRef({ x: -10000, y: -10000, active: false });
+
+        useEffect(() => {
+            const container = containerRef.current;
+            const canvas = canvasRef.current;
+            if (!container || !canvas) return;
+            const ctx = canvas.getContext('2d');
+            let dpr = Math.max(1, window.devicePixelRatio || 1);
+
+            let rect = container.getBoundingClientRect();
+            function resize() {
+                rect = container.getBoundingClientRect();
+                canvas.style.width = rect.width + 'px';
+                canvas.style.height = rect.height + 'px';
+                canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+                canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+            }
+            resize();
+
+            const N = 18;
+            particlesRef.current = [];
+            for (let i = 0; i < N; i++) {
+                const ang = (i / N) * Math.PI * 2;
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                const baseOrbit = Math.min(canvas.width, canvas.height) * 0.36;
+                particlesRef.current.push({
+                    x: cx + Math.cos(ang) * baseOrbit,
+                    y: cy + Math.sin(ang) * baseOrbit,
+                    vx: (Math.random() - 0.5) * 2,
+                    vy: (Math.random() - 0.5) * 2,
+                    ang,
+                    mass: 0.8 + Math.random() * 1.2
+                });
+            }
+
+            function onMove(e) {
+                const r = container.getBoundingClientRect();
+                pointerRef.current.x = (e.clientX - r.left) * dpr;
+                pointerRef.current.y = (e.clientY - r.top) * dpr;
+                pointerRef.current.active = true;
+            }
+            function onLeave() { pointerRef.current.active = false; }
+            container.addEventListener('mousemove', onMove);
+            container.addEventListener('mouseleave', onLeave);
+            window.addEventListener('resize', resize);
+
+            function step() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2;
+                const orbitR = Math.min(canvas.width, canvas.height) * 0.36;
+                const pointerX = pointerRef.current.x;
+                const pointerY = pointerRef.current.y;
+                const pointerActive = pointerRef.current.active;
+                const pointerRadius = Math.min(canvas.width, canvas.height) * 0.6;
+                const pointerStrength = 1200 * dpr;
+
+                for (let p of particlesRef.current) {
+                    p.ang += 0.003 + 0.001 * Math.sin(Date.now() / 600 + p.ang * 4);
+                    const desiredX = cx + Math.cos(p.ang) * orbitR;
+                    const desiredY = cy + Math.sin(p.ang) * orbitR;
+                    let fx = (desiredX - p.x) * 0.14;
+                    let fy = (desiredY - p.y) * 0.14;
+
+                    if (pointerActive) {
+                        const dx = p.x - pointerX;
+                        const dy = p.y - pointerY;
+                        const dist = Math.hypot(dx, dy) + 0.0001;
+                        if (dist < pointerRadius) {
+                            const f = (1 - dist / pointerRadius) * (pointerStrength / p.mass);
+                            fx += (dx / dist) * f;
+                            fy += (dy / dist) * f;
+                        }
+                    }
+
+                    p.vx = (p.vx + fx / p.mass) * 0.86;
+                    p.vy = (p.vy + fy / p.mass) * 0.86;
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    ctx.beginPath();
+                    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+                    ctx.lineWidth = 1 * dpr;
+                    ctx.moveTo(cx, cy);
+                    ctx.lineTo(p.x, p.y);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.fillStyle = 'rgba(255,255,255,0.96)';
+                    ctx.arc(p.x, p.y, 2.4 * dpr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(1, orbitR * 1.6));
+                grad.addColorStop(0, 'rgba(255,255,255,0.04)');
+                grad.addColorStop(1, 'rgba(255,255,255,0)');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, orbitR * 1.6, 0, Math.PI * 2);
+                ctx.fill();
+
+                rafRef.current = requestAnimationFrame(step);
+            }
+            rafRef.current = requestAnimationFrame(step);
+
+            return () => {
+                cancelAnimationFrame(rafRef.current);
+                container.removeEventListener('mousemove', onMove);
+                container.removeEventListener('mouseleave', onLeave);
+                window.removeEventListener('resize', resize);
+            };
+        }, [src]);
+
+        return (
+            <div ref={containerRef} className="relative w-20 h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full overflow-hidden bg-black/10 flex items-center justify-center">
+                <video src={src} autoPlay muted loop playsInline className="w-full h-full object-cover z-10" />
+                <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-20" />
+            </div>
+        );
+    }
+
+    function Navbar(){
+        return (
+            <header className="fixed inset-x-0 top-4 z-50 pointer-events-auto">
+                <div className="max-w-7xl mx-auto px-8 lg:px-16 flex items-center justify-between">
+                    <LogoWithParticles src="assets/logo.mp4" />
+                    <nav className="hidden lg:flex items-center gap-3 liquid-glass px-1.5 py-1.5 rounded-full text-white font-body bg-black/10">
+                        <a className="px-4 py-2 text-sm font-medium text-white/90 cursor-pointer">Home</a>
+                        <a onClick={() => document.getElementById('fleet')?.scrollIntoView({behavior:'smooth'})} className="px-4 py-2 text-sm font-medium text-white/90 cursor-pointer">Fleet</a>
+                        <a onClick={() => document.getElementById('owners')?.scrollIntoView({behavior:'smooth'})} className="px-4 py-2 text-sm font-medium text-white/90 cursor-pointer">Owners</a>
+                        <a className="px-4 py-2 text-sm font-medium text-white/90 cursor-pointer">Contact</a>
+                    </nav>
+                    <div className="flex items-center gap-4">
+                        <button className="liquid-glass-strong rounded-full px-5 py-2 text-sm font-medium bg-white text-black whitespace-nowrap transition-transform active:scale-95">Book Now ↗</button>
+                    </div>
+                </div>
+            </header>
+        );
+    }
+
+    function Hero(){
+        return (
+            <section className="min-h-screen relative flex items-center justify-center overflow-hidden bg-transparent">
+                <div className="relative z-10 flex-1 w-full flex flex-col items-center text-center px-4 pt-20">
+                    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }}>
+                        <div className="liquid-glass inline-flex items-center gap-3 rounded-full px-4 py-2 bg-black/20">
+                            <span className="bg-white text-black px-2.5 py-0.5 text-[10px] font-bold rounded-full uppercase">Exclusive</span>
+                            <span className="text-xs text-white/90 font-body uppercase tracking-wider">Pakistan's Premier Hypercar Experience</span>
+                        </div>
+                    </motion.div>
+                    <div className="mt-8">
+                        <h1 className="font-heading italic text-white text-5xl md:text-7xl lg:text-[6rem] leading-[0.85] tracking-tight max-w-4xl mx-auto">
+                            <BlurText text={'Velocity Luxury Legacy at Your Command'} />
+                        </h1>
+                        <p className="mt-6 text-sm md:text-base text-white/70 max-w-xl mx-auto font-body font-light leading-relaxed">
+                            Experience the world's most exclusive automobiles. From McLaren hypercars to Rolls-Royce royalty—Pakistan's elite showroom is now open for private bookings.
+                        </p>
+                        <div className="flex items-center gap-4 mt-10 justify-center">
+                            <button className="liquid-glass-strong rounded-full px-8 py-3 text-sm font-medium text-white bg-white/5 active:scale-95 transition-transform">Start Reservation ↗</button>
+                            <button onClick={() => document.getElementById('fleet')?.scrollIntoView({behavior:'smooth'})} className="liquid-glass rounded-full px-8 py-3 text-sm text-white/90 bg-black/20 hover:bg-black/40 transition-colors">Explore Fleet</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    function OwnerCard({ iconPath, title, subtitle, body }){
+        return (
+            <div className="liquid-glass rounded-[2rem] p-8 min-h-[340px] flex flex-col group transition-all duration-500 hover:shadow-[0_20px_50px_rgba(255,255,255,0.05)] bg-black/10">
+                <div className="flex items-start justify-between mb-8">
+                    <div className="liquid-glass rounded-full w-16 h-16 flex items-center justify-center bg-white/5 border border-white/10">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-white/80" dangerouslySetInnerHTML={{__html: iconPath}} />
+                    </div>
+                    {subtitle && (
+                        <div className="liquid-glass rounded-full px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-white/50 bg-black/20 font-medium">
+                            {subtitle}
+                        </div>
+                    )}
+                </div>
+                <div className="flex-1" />
+                <div>
+                    <h3 className="font-heading italic text-white text-3xl md:text-4xl group-hover:translate-x-2 transition-transform duration-500 leading-none mb-4">{title}</h3>
+                    <p className="text-sm text-white/60 font-body font-light leading-relaxed max-w-[28ch]">{body}</p>
+                </div>
+            </div>
+        );
+    }
+
+    function Owners(){
+        const owners = [
+            { 
+                title: 'MASHHOOD ALI', 
+                subtitle: 'CEO & OWNER', 
+                body: 'Built and designed by MASHHOOD ALI.', 
+                iconPath: '<path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M11 7h2v6h-2zm0 8h2v2h-2z"/>' 
+            },
+            { 
+                title: 'SHAYAN', 
+                subtitle: 'CEO & DEAL MAKER', 
+                body: 'Handles every special thing for the brand.', 
+                iconPath: '<path d="M16 7V3h-2v4h-4V3H8v4H6v14h12V7h-2zM8 19H7v-1h1v1zm0-2H7v-1h1v1zm0-2H7v-1h1v1zm0-2H7v-1h1v1zm3 8h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm3 8h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm3 8h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1zm0-2h-1v-1h1v1z"/>' 
+            },
+            { 
+                title: 'ARYAN', 
+                subtitle: 'CEO & INVESTOR', 
+                body: 'Partnering with Shayan on special operations.', 
+                iconPath: '<path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>' 
+            }
+        ];
+
+        return (
+            <section id="owners" className="py-24 px-8 lg:px-20 relative bg-transparent">
+                <div className="max-w-7xl mx-auto relative z-10">
+                    <div className="mb-16">
+                        <div className="text-sm text-white/40 uppercase tracking-widest font-body mb-2">// The Visionaries</div>
+                        <h2 className="font-heading italic text-white text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-[-3px]">The<br/>Founders</h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {owners.map((o, idx) => (
+                            <motion.div key={idx} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx*0.1 }}>
+                                <OwnerCard {...o} />
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    function Fleet(){
+        const cars = [
+            { id: 'assets/lexus_lx600.jpg', name: 'Lexus LX600', topSpeed: '210 km/h', power: '409 hp', price: 'PKR 75,000/day' },
+            { id: 'assets/mercedes_e63.jpg', name: 'Mercedes E63', topSpeed: '300 km/h', power: '603 hp', price: 'PKR 150,000/day' },
+            { id: 'assets/audi_r8.jpg', name: 'Audi R8', topSpeed: '330 km/h', power: '562 hp', price: 'PKR 220,000/day' },
+            { id: 'assets/porsche_911.jpg', name: 'Porsche 911', topSpeed: '308 km/h', power: '443 hp', price: 'PKR 190,000/day' },
+            { id: 'assets/huracan_sto.jpg', name: 'Huracan STO', topSpeed: '325 km/h', power: '640 hp', price: 'PKR 240,000/day' },
+            { id: 'assets/mclaren.jpg', name: 'McLaren 720S', topSpeed: '341 km/h', power: '710 hp', price: 'PKR 420,000/day' },
+            { id: 'assets/mercedes_g63.jpg', name: 'Mercedes G63', topSpeed: '220 km/h', power: '577 hp', price: 'PKR 160,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuADELjzuKtBLCoNN9I9QzerBE9KEy3FIrYmv_9EsRFpHedrUKUE9E1yBim3YVzp6ckmLmQ8bDI6CfD-Ew9f3odqGcA5fdQ-f_xnMZq30i7ii-QS6bxVDgZ4PIp46pr9vNM8qMF4nuUvWuqxZk_mnGu9wFxvpWec3YAEqAxHjJ1vkofOYJnJ9Dys-CjgZOQXLrbS5BuMKuuCJ2ZCPQHLvyzOb_hJq1gpEFmu2kN93J1bDuwVXMbeailvG8NwAJDBYFSg_Izx2tDxZZw', name: 'Bentley Flying Spur', topSpeed: '333 km/h', power: '626 hp', price: 'PKR 350,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC_r2cf4vVilhYcCoPV0vBddQanK8ytAOAXPm51JY6fnxQ3I_WbZc9BTu3LcunVEP5pV4GnlGMsaZlNFGvKUNtJhPHslj47Dwh_9dKTQbNuA6UYkZXIOTJ2zkUU9p6tS8NrDOHU9eENykYGjQFvCJZyBLKvzu6ytbVA0vdqdJ4grUmadnE5UBqeYoxUKvYzh2UGrlg5Hw2vY0_dY4BORpIFMtwuJaVJrJJCrMVvcXPJU6cnTou_VyoK49TkQ1RWgauvt78RgNTjY6s', name: 'Rolls Ghost', topSpeed: '250 km/h', power: '563 hp', price: 'PKR 450,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDJtBQNH0a9dlalsObqrk9xGxvF2oYE2h-F-fL3xcxW1ry5RKGtjY7SBxPFA7Q-FRhBdMWYMHpGWAhd2aSDECo4xVl1yHUD9y20vBXIrBCCqKUcu6iKW2uNL8NnykuNFf99EKqjcuLVhB4nkQ5PuXXbbmaXvSCBmI9kjJmxbhuDxCkvMm9ue4Z1VEZAONf6IYZNO_pAeX-d3GaLNECngkrY95va1P_9JsOJ2iH7EnnP0TJRRddUR1WmqpiCnrgxA36bLR7dHiCrNWQ', name: 'Koenigsegg Regera', topSpeed: '402+ km/h', power: '1500 hp', price: 'PKR 2,500,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA_JpkcyJyDaJcehccqycXzl7SWnDon46a3OqIs193cDkmihjgWPCkZsUUN6SjvFwrYtdQ3vhiREOZzM7IdG5cHWaiNmsHP1mzd60yjSUuenKkcRUciyJ3lPWibF60iMjTivPliRtOLVEtTcmj24ypeYUUfQd2CWSI53nePXivgO_6FN9gqUsMohk-Hr5i1cJLxdFRdU5lcSbrmSbBthOS0kWXUTuyv_wOTJ2EGIkNQafdNXqi6xDutXMd1HV92PkaJY5YJHRiSBaw', name: 'Mercedes C63', topSpeed: '250 km/h', power: '469 hp', price: 'PKR 110,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCARhnOAnb1fXY9tarnirIWddAZLbUy-Mklhk10S28aZQgYux4X2UXCouww48_QKk-tsBYH2bLi7oCLLU5gNslsJIwiZFedaM0a3LEh8T1dJIjbG8MIVvsRG1axz61ZcJoaDL5IQBz1I2Okfym2SqEDpPLXxSP82L0qULj8Lj_G0GjLXiWDAUnHjx92jJhrW_Xtw93MrQUjQWLYX9g_IzGrI3M1KqL6DdEy1Y4FE1gN2-kxKyACmkdsQ6wy1lnx-MsA3GsRnWyuUoE', name: 'Aston Martin DB11', topSpeed: '300 km/h', power: '503 hp', price: 'PKR 200,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAoQYTNhCzYnfFVOqMQbo-QEm8aE-3O1hR7-JK-pBzgZDeleJZi9w6HlYoxJTAlbNjTqZ8sUHSjP5vOrBCg3h2tMZARiTL44mU_3az57oy-V1ZjK_6wn8AD42J1MVwJ6DCaDzoZqp115cWFPczWGGFfgabQ4F6UjLiwt97TSk3VBoZh-rFNkbTl8EI5vfUQBezKxNRgk55LTaVrjKsoDO2FRddzDtbkXf7TPU6_YYRoGeje6WZ89Ji1Dj3s-e3Zu5U1Hel0IVGL8_4', name: 'Nissan GTR', topSpeed: '315 km/h', power: '600 hp', price: 'PKR 95,000/day' },
+            { id: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA_jPOMlebR9E1Xsf5TuiAWpSN7I8VZwJrO9v8eL1wxSD4SlSCRJXaB7BtVlOR62-RCreIN5_RdpEDLTXPJrN-cag3FKBFlDZinIHnakxT-Zvt-GoWR9BCfeSKNBnKs53Ggdv1sq0WiGNBb2v1K9b6kGHk198LbUFrbC4I0zpjlpnNYO7fRmiDGdcPtfQ5AEmvc2yoBMY5AyHugIcXM0gYbYRZGz5Qr3GGEP8QCl4-NU_7vN-W5mtmV0A4MSMllw4EwysBa4BjcB4o', name: 'BMW M5', topSpeed: '305 km/h', power: '600 hp', price: 'PKR 120,000/day' }
+        ];
+
+        // helper to compose WhatsApp link for a car
+        const waLink = (car) => {
+            const msg = WHATSAPP_TPL.replace('{name}', car.name).replace('{price}', car.price).replace('{topSpeed}', car.topSpeed).replace('{power}', car.power);
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        };
+
+        return (
+            <section id="fleet" className="py-24 px-8 lg:px-20 relative bg-transparent">
+                <div className="max-w-7xl mx-auto relative z-10">
+                    <div className="mb-16">
+                        <div className="text-sm text-white/40 uppercase tracking-widest font-body mb-2">// The Collection</div>
+                        <h2 className="font-heading italic text-white text-5xl lg:text-7xl">Elite Fleet — 14 Masterpieces</h2>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                        {cars.map((car, i) => (
+                            <motion.div key={i} className="liquid-glass p-4 rounded-[2rem] group cursor-pointer border border-white/5 hover:border-white/20 transition-all duration-500 bg-black/10" initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} whileHover={{ y: -10 }} transition={{ type: 'spring', stiffness: 300, damping: 20 }}>
+                                <div className="aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-black/40 mb-6">
+                                    <motion.img src={car.id} alt={car.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000" onError={(e)=>{ e.currentTarget.onerror = null; e.currentTarget.src = 'assets/placeholder.svg'; }} />
+                                </div>
+                                <h3 className="font-heading italic text-2xl mb-2 px-2 text-white">{car.name}</h3>
+                                <div className="px-2 text-sm text-white/90 font-semibold mb-3">{car.price}</div>
+                                <div className="flex justify-between text-[10px] text-white/40 font-body uppercase tracking-wider px-2 pb-2">
+                                    <div className="flex flex-col">
+                                        <span>Speed</span>
+                                        <span className="text-white text-xs font-semibold">{car.topSpeed}</span>
+                                    </div>
+                                    <div className="flex flex-col text-right">
+                                        <span>Power</span>
+                                        <span className="text-white text-xs font-semibold">{car.power}</span>
+                                    </div>
+                                </div>
+                                <div className="mt-4 px-2">
+                                    <a href={waLink(car)} target="_blank" rel="noopener noreferrer" className="w-full inline-flex justify-center liquid-glass-strong bg-white text-black py-2 rounded-full text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">Reserve via WhatsApp</a>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        );
+    }
+
+    function App(){
+        return (
+            <div className="bg-black min-h-screen">
+                <PersistentBackground />
+                <Navbar />
+                <main className="relative z-10">
+                    <Hero />
+                    <Fleet />
+                    <Owners />
+                </main>
+                <footer className="py-20 text-center relative z-10 bg-transparent">
+                    <div className="max-w-3xl mx-auto px-8">
+                        <h2 className="font-heading italic text-4xl mb-4 text-white">MSA VELOCE</h2>
+                        <p className="text-sm text-white/40 font-body mb-8 italic tracking-[0.2em]">VELOCITY. LUXURY. LEGACY.</p>
+                        <div className="flex justify-center gap-8 text-[11px] font-body text-white/30 uppercase tracking-widest mb-10">
+                            <span>Islamabad</span>
+                            <span>·</span>
+                            <span>Lahore</span>
+                            <span>·</span>
+                            <span>Karachi</span>
+                        </div>
+                        <p className="text-xs text-white/20 font-body">© 2026 MSA VELOCE RENTALS. PAKISTAN NATIONWIDE SERVICE. ALL RIGHTS RESERVED.</p>
+                    </div>
+                </footer>
+            </div>
+        );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+</script>
+</body></html>
