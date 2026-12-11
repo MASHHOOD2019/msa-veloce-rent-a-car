@@ -25,11 +25,11 @@ headless Chromium on this VM. The page returned HTTP 200. The fleet shot
 is the proof of the warning below: the first 7 cars show empty black
 photo areas, and only the cars with remote photos show pictures.
 
-![Home page, desktop 1280px](../screenshots/msa-veloce-rent-a-car/homepage-1280.png)
+![Home page, desktop 1280px](screenshots/msa-veloce-rent-a-car/homepage-1280.png)
 
-![Home page, phone 390px](../screenshots/msa-veloce-rent-a-car/homepage-390.png)
+![Home page, phone 390px](screenshots/msa-veloce-rent-a-car/homepage-390.png)
 
-![Fleet grid, desktop 1280px](../screenshots/msa-veloce-rent-a-car/fleet-1280.png)
+![Fleet grid, desktop 1280px](screenshots/msa-veloce-rent-a-car/fleet-1280.png)
 
 The car photos stored in this repo are real files at the repo root - for
 example `rolls-ghost.jpg`, `porsche-911.jpg`, `koenigsegg-regera.jpg` and
