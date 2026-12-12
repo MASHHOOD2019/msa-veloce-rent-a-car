@@ -45,22 +45,11 @@ The page structure is real: hero, fleet grid, founders, footer, all in the
 one file, with React 18, Tailwind and Framer Motion loaded from CDNs and the
 app code compiled in the browser by Babel.
 
-Not real, and this is the honest part: as stored, this version will not
-show the fleet properly. Verified by running it on 11 Dec 2026: of the
-15 images on the page, 8 were broken (the hero background plus 7
-placeholders), and the browser logged 404 errors for the missing files.
+Fixed on 11 Dec 2026 (PR #1): all 14 fleet photos are local files in
+`assets/`, and the remote image links are gone. Before that fix, 8 of the
+15 images on the page were broken.
 
-- The first 7 cars in `code.html` point at `assets/lexus_lx600.jpg`,
-  `assets/mercedes_e63.jpg` and similar paths, but there is no `assets/`
-  folder in this repo. The matching photos exist at the repo root under
-  different names (`lexus-lx600.jpg`, `mercedes-e63.jpg`, and so on), so
-  those 7 photos will fail to load and fall back to
-  `assets/placeholder.svg`, which also does not exist in this repo.
-- The other 7 cars (Bentley Flying Spur, Rolls Ghost, Koenigsegg Regera,
-  Mercedes C63, Aston Martin DB11, Nissan GTR, BMW M5) point at remote
-  `lh3.googleusercontent.com` image links, not at the matching `.jpg`
-  files at the repo root. They load only while those remote links stay up.
-  Verified on 11 Dec 2026: all 7 remote photos did load in the run.
+Still not real, and this is the honest part:
 - The hero background is set to `assets/hero-bg.jpg` and the logo to
   `assets/logo.mp4`. Neither file is in this repo, so the hero has no
   background image and the logo video will not play.
